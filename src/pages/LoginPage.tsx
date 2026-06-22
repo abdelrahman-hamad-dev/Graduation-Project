@@ -8,7 +8,7 @@ import { useAuth } from "../context/AuthContext";
 export default function LoginPage() {
   const auth = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState("ava@example.com");
+  const [email, setEmail] = useState("abdelrahman@gmail.com");
   const [password, setPassword] = useState("password");
 
   function onSubmit(e: FormEvent) {

@@ -1,5 +1,6 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { useLanguage } from "../../context/LanguageContext";
 import Button from "../ui/Button";
 import { cn } from "../../lib/cn";
 
@@ -45,6 +46,7 @@ const navItemClass = ({ isActive }: { isActive: boolean }) =>
 
 export default function AppNavbar() {
   const auth = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const canAccessLawyers = auth.session.isAuthenticated;
@@ -60,34 +62,37 @@ export default function AppNavbar() {
             <span className="text-sm font-semibold">LC</span>
           </div>
           <div className="hidden sm:block">
-            <div className="text-sm font-semibold leading-4">Legal Consult</div>
-            <div className="text-xs text-slate-500">Frontend prototype</div>
+            <div className="text-sm font-semibold leading-4">{t("nav.brand")}</div>
+            <div className="text-xs text-slate-500">{t("nav.subtitle")}</div>
           </div>
         </Link>
 
         <nav className="hidden items-center gap-1 sm:flex">
           <NavLink to="/app/chat" className={navItemClass}>
             <IconChat />
-            Chat
+            {t("nav.chat")}
           </NavLink>
           <NavLink to="/app/history" className={navItemClass}>
             <IconHistory />
-            History
+            {t("nav.history")}
           </NavLink>
           {canAccessLawyers ? (
             <NavLink to="/app/lawyers" className={navItemClass}>
               <IconUsers />
-              Lawyers
+              {t("nav.lawyers")}
             </NavLink>
           ) : (
-            <div className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-400" title="Login/Signup required to access lawyers">
+            <div
+              className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-400"
+              title={t("nav.lawyersTooltip")}
+            >
               <IconUsers />
-              Lawyers
+              {t("nav.lawyers")}
             </div>
           )}
           <NavLink to="/app/settings" className={navItemClass}>
             <IconSettings />
-            Settings
+            {t("nav.settings")}
           </NavLink>
         </nav>
 
@@ -95,52 +100,51 @@ export default function AppNavbar() {
           {auth.session.isAuthenticated ? (
             <>
               <Button variant="secondary" size="sm" onClick={() => navigate("/app/profile")}>
-                Profile
+                {t("nav.profile")}
               </Button>
               <Button variant="ghost" size="sm" onClick={() => auth.logout()}>
-                Logout
+                {t("nav.logout")}
               </Button>
             </>
           ) : (
             <Button variant="secondary" size="sm" onClick={() => navigate("/")}>
-              Exit incognito
+              {t("nav.exitIncognito")}
             </Button>
           )}
         </div>
       </div>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-10 border-t border-slate-200 bg-white sm:hidden">
+      <nav className="fixed bottom-0 start-0 end-0 z-10 border-t border-slate-200 bg-white sm:hidden">
         <div className="mx-auto grid max-w-5xl grid-cols-4 gap-1 px-2 py-2">
           <NavLink to="/app/chat" className={navItemClass}>
             <IconChat />
-            <span className="text-xs">Chat</span>
+            <span className="text-xs">{t("nav.chat")}</span>
           </NavLink>
           <NavLink to="/app/history" className={navItemClass}>
             <IconHistory />
-            <span className="text-xs">History</span>
+            <span className="text-xs">{t("nav.history")}</span>
           </NavLink>
           {canAccessLawyers ? (
             <NavLink to="/app/lawyers" className={navItemClass}>
               <IconUsers />
-              <span className="text-xs">Lawyers</span>
+              <span className="text-xs">{t("nav.lawyers")}</span>
             </NavLink>
           ) : (
             <Link
               to="/app/chat"
               className={cn("flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-400")}
-              title="Login/Signup required to access lawyers"
+              title={t("nav.lawyersTooltip")}
             >
               <IconUsers />
-              <span className="text-xs">Lawyers</span>
+              <span className="text-xs">{t("nav.lawyers")}</span>
             </Link>
           )}
           <NavLink to="/app/settings" className={navItemClass}>
             <IconSettings />
-            <span className="text-xs">Settings</span>
+            <span className="text-xs">{t("nav.settings")}</span>
           </NavLink>
         </div>
       </nav>
     </header>
   );
 }
-
